@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conflict in Indochina 1954–1979 — Visual Overview</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f5f4f0;color:#1a1a1a;padding:16px;max-width:860px;margin:0 auto}
+
+/* ── BANNER ── */
+.banner{background:#fff;border:0.5px solid #d9d9d9;border-radius:12px;padding:14px 18px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.banner-title{font-size:16px;font-weight:600;color:#1a1a1a}
+.banner-sub{font-size:12px;color:#6b6b6b;margin-top:2px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.pill-blue{background:#dbeafe;color:#1e40af}
+.pill-green{background:#dcfce7;color:#166534}
+.pill-red{background:#fee2e2;color:#991b1b}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{padding:6px 14px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:0.5px solid #d9d9d9;background:#f5f4f0;color:#6b6b6b;transition:all .15s;user-select:none}
+.tab:hover{background:#e8e7e2;color:#1a1a1a}
+.tab.active{background:#1a1a1a;color:#ffffff;border-color:transparent}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* ── DETAIL PANEL ── */
+.detail{display:none;background:#fff;border:1px solid #c4c4c4;border-radius:12px;padding:16px 18px;margin-bottom:14px;position:relative}
+.detail.open{display:block}
+.detail-close{position:absolute;top:10px;right:14px;font-size:20px;cursor:pointer;color:#6b6b6b;background:none;border:none;line-height:1;font-weight:300}
+.detail h3{font-size:14px;font-weight:600;margin-bottom:10px;color:#1a1a1a}
+.detail p{font-size:13px;line-height:1.65;color:#3d3d3d;margin-bottom:8px}
+.detail ul{padding-left:18px}
+.detail li{font-size:12px;color:#3d3d3d;line-height:1.7;margin-bottom:2px}
+
+/* ── CARDS / SHARED ── */
+.card{background:#fff;border:0.5px solid #d9d9d9;border-radius:12px;padding:12px 14px}
+.card-sm{background:#fff;border:0.5px solid #d9d9d9;border-radius:8px;padding:10px 12px}
+.section{margin-bottom:22px}
+.panel-title{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6b6b6b;margin-bottom:10px}
+.clickable{cursor:pointer;transition:background .15s}
+.clickable:hover{background:#f0efeb!important}
+
+/* ── TIMELINE ── */
+.timeline-wrap{overflow-x:auto;padding-bottom:8px}
+.timeline{display:flex;min-width:700px;position:relative;padding-top:8px}
+.timeline::before{content:'';position:absolute;top:50px;left:0;right:0;height:2px;background:#d9d9d9}
+.phase{flex:1;padding:0 3px;cursor:pointer;transition:opacity .15s}
+.phase:hover{opacity:.8}
+.phase-dot{width:13px;height:13px;border-radius:50%;border:2.5px solid #f5f4f0;margin:44px auto 8px;position:relative;z-index:1}
+.phase-label{font-size:10px;font-weight:600;text-align:center;color:#3d3d3d;line-height:1.3;margin-bottom:3px}
+.phase-years{font-size:10px;text-align:center;color:#6b6b6b}
+.phase-bar{height:5px;border-radius:3px;margin-top:8px}
+
+/* ── EVENT CARDS ── */
+.events-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.ev{flex:1;min-width:110px;max-width:190px;background:#fff;border:0.5px solid #d9d9d9;border-radius:8px;padding:9px 10px;cursor:pointer;transition:background .15s}
+.ev:hover{background:#f0efeb}
+.ev-year{font-size:10px;font-weight:600;color:#6b6b6b;margin-bottom:3px}
+.ev-name{font-size:12px;font-weight:600;color:#1a1a1a;margin-bottom:2px}
+.ev-desc{font-size:11px;color:#6b6b6b;line-height:1.4}
+.ev-tag{display:inline-block;margin-top:5px;font-size:10px;font-weight:600;padding:1px 7px;border-radius:10px}
+.tag-mil{background:#fee2e2;color:#991b1b}
+.tag-pol{background:#fef9c3;color:#854d0e}
+.tag-dip{background:#dbeafe;color:#1e40af}
+.tag-esc{background:#fce7f3;color:#831843}
+.tag-turn{background:#f3e8ff;color:#6b21a8}
+.tag-peace{background:#dcfce7;color:#166534}
+.tag-after{background:#f5f4f0;color:#3d3d3d}
+
+/* ── MAP ── */
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.map-card{background:#fff;border:0.5px solid #d9d9d9;border-radius:12px;padding:14px}
+.map-card h3{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#6b6b6b;margin-bottom:10px}
+.map-note{font-size:11px;color:#6b6b6b;line-height:1.5;margin-top:8px;font-style:italic}
+.trail-legend{display:flex;align-items:center;gap:6px;margin-top:5px;font-size:11px;color:#3d3d3d}
+
+/* ── WHO ── */
+.who-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px;margin-bottom:6px}
+.who-card{background:#fff;border:0.5px solid #d9d9d9;border-radius:10px;padding:11px 12px;cursor:pointer;transition:background .15s}
+.who-card:hover{background:#f0efeb}
+.who-name{font-size:13px;font-weight:600;margin-bottom:2px;color:#1a1a1a}
+.who-role{font-size:11px;color:#6b6b6b;margin-bottom:6px;line-height:1.4}
+.who-sig{font-size:11px;color:#3d3d3d;line-height:1.4;border-top:0.5px solid #e8e7e2;padding-top:6px;margin-top:4px}
+.group-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:#6b6b6b;margin:12px 0 8px}
+
+/* ── WHY ── */
+.causes-chain{display:flex;gap:0;overflow-x:auto;padding-bottom:4px}
+.cause{flex:1;min-width:115px;background:#fff;border:0.5px solid #d9d9d9;padding:12px 11px;cursor:pointer;transition:background .15s;position:relative}
+.cause:first-child{border-radius:12px 0 0 12px}
+.cause:last-child{border-radius:0 12px 12px 0}
+.cause:hover{background:#f0efeb}
+.cause-arrow{position:absolute;right:-9px;top:50%;transform:translateY(-50%);font-size:13px;color:#6b6b6b;z-index:2;background:#fff;border-radius:50%;width:17px;height:17px;display:flex;align-items:center;justify-content:center;border:0.5px solid #d9d9d9}
+.cause-num{font-size:20px;font-weight:600;margin-bottom:4px}
+.cause-title{font-size:11px;font-weight:600;margin-bottom:4px;color:#1a1a1a}
+.cause-body{font-size:10px;color:#6b6b6b;line-height:1.4}
+.debate-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.debate-box{padding:10px 12px;background:#fff;border-radius:8px;border:0.5px solid #d9d9d9}
+.debate-title{font-size:11px;font-weight:600;color:#1a1a1a;margin-bottom:4px}
+.debate-body{font-size:11px;color:#6b6b6b;line-height:1.5}
+
+/* ── STRATEGIES ── */
+.strat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.strat-side{border-radius:12px;padding:12px;border:0.5px solid #d9d9d9}
+.strat-side h3{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.strat-item{background:#fff;border-radius:8px;padding:9px 11px;margin-bottom:6px;cursor:pointer;transition:background .15s;border:0.5px solid #d9d9d9}
+.strat-item:hover{background:#f0efeb}
+.strat-item:last-child{margin-bottom:0}
+.strat-name{font-size:12px;font-weight:600;margin-bottom:2px;color:#1a1a1a}
+.strat-desc{font-size:11px;color:#6b6b6b;line-height:1.4}
+.strat-result{display:flex;align-items:center;gap:4px;margin-top:5px;font-size:10px;font-weight:600}
+.res-fail{color:#991b1b}
+.res-pass{color:#166534}
+.res-mixed{color:#854d0e}
+
+/* ── TURNING POINTS ── */
+.tp-list{display:flex;flex-direction:column;gap:8px}
+.tp{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:#fff;border:0.5px solid #d9d9d9;border-radius:10px;cursor:pointer;transition:background .15s}
+.tp:hover{background:#f0efeb}
+.tp-year{min-width:38px;font-size:13px;font-weight:600;color:#6b6b6b;padding-top:1px}
+.tp-title{font-size:13px;font-weight:600;margin-bottom:3px;color:#1a1a1a}
+.tp-desc{font-size:12px;color:#3d3d3d;line-height:1.55}
+.tp-why{font-size:11px;color:#6b6b6b;margin-top:5px;font-style:italic}
+
+/* ── OUTCOMES ── */
+.outcome-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.outcome-card{border-radius:8px;padding:10px 12px;border-left:3px solid;cursor:pointer;transition:opacity .15s}
+.outcome-card:hover{opacity:.85}
+.outcome-card h4{font-size:12px;font-weight:600;margin-bottom:4px}
+.outcome-card p{font-size:11px;line-height:1.4;color:#3d3d3d}
+.oc-green{background:#f0fdf4;border-color:#16a34a}
+.oc-red{background:#fef2f2;border-color:#dc2626}
+.oc-amber{background:#fffbeb;border-color:#d97706}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat-box{text-align:center;padding:10px;background:#fff;border-radius:8px;border:0.5px solid #d9d9d9}
+.stat-num{font-size:18px;font-weight:700;margin-bottom:2px}
+.stat-label{font-size:10px;color:#6b6b6b}
+
+/* ── HISTORIANS ── */
+.hist-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}
+.hist-card{background:#fff;border:0.5px solid #d9d9d9;border-radius:10px;padding:11px 12px;cursor:pointer;transition:background .15s}
+.hist-card:hover{background:#f0efeb}
+.hist-name{font-size:12px;font-weight:600;margin-bottom:5px;color:#1a1a1a}
+.hist-quote{font-size:11px;color:#3d3d3d;line-height:1.4;font-style:italic;margin-bottom:5px}
+.hist-use{font-size:10px;color:#6b6b6b;border-top:0.5px solid #e8e7e2;padding-top:5px;margin-top:3px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .map-grid{grid-template-columns:1fr}
+  .strat-grid{grid-template-columns:1fr}
+  .outcome-grid{grid-template-columns:1fr 1fr}
+  .debate-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- BANNER -->
+<div class="banner">
+  <div>
+    <div class="banner-title">Conflict in Indochina 1954–1979</div>
+    <div class="banner-sub">Comprehensive revision overview — click any element for detail</div>
+  </div>
+  <div class="pills">
+    <span class="pill pill-blue">HSC Peace &amp; Conflict</span>
+    <span class="pill pill-green">Section III</span>
+    <span class="pill pill-red">25 marks</span>
+  </div>
+</div>
+
+<!-- DETAIL PANEL (shared) -->
+<div class="detail" id="detail">
+  <button class="detail-close" onclick="closeDetail()" aria-label="Close">×</button>
+  <div id="detail-content"></div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <div class="tab active" onclick="showTab('timeline',this)">⏱ Timeline</div>
+  <div class="tab" onclick="showTab('map',this)">🗺 Geography</div>
+  <div class="tab" onclick="showTab('who',this)">👥 Who</div>
+  <div class="tab" onclick="showTab('why',this)">❓ Why</div>
+  <div class="tab" onclick="showTab('how',this)">⚔ How</div>
+  <div class="tab" onclick="showTab('turning',this)">🚩 Turning points</div>
+  <div class="tab" onclick="showTab('outcomes',this)">📊 Outcomes</div>
+  <div class="tab" onclick="showTab('historians',this)">📚 Historians</div>
+</div>
+
+<!-- ═══ TIMELINE ═══════════════════════════════════════════════════ -->
+<div class="tab-panel active" id="tab-timeline">
+  <div class="section">
+    <div class="panel-title">Five phases of the conflict — click a phase for detail</div>
+    <div class="timeline-wrap">
+      <div class="timeline">
+        <div class="phase" onclick="showPhase('french')">
+          <div class="phase-dot" style="background:#534AB7"></div>
+          <div class="phase-label" style="color:#534AB7">French<br>occupation</div>
+          <div class="phase-years">to 1954</div>
+          <div class="phase-bar" style="background:#534AB7"></div>
+        </div>
+        <div class="phase" onclick="showPhase('found')">
+          <div class="phase-dot" style="background:#0F6E56"></div>
+          <div class="phase-label" style="color:#0F6E56">Foundations<br>of new war</div>
+          <div class="phase-years">1954–1964</div>
+          <div class="phase-bar" style="background:#0F6E56"></div>
+        </div>
+        <div class="phase" onclick="showPhase('war')">
+          <div class="phase-dot" style="background:#A32D2D"></div>
+          <div class="phase-label" style="color:#A32D2D">The escalated<br>war</div>
+          <div class="phase-years">1965–1972</div>
+          <div class="phase-bar" style="background:#A32D2D"></div>
+        </div>
+        <div class="phase" onclick="showPhase('withdraw')">
+          <div class="phase-dot" style="background:#BA7517"></div>
+          <div class="phase-label" style="color:#BA7517">US withdrawal<br>&amp; end</div>
+          <div class="phase-years">1973–1975</div>
+          <div class="phase-bar" style="background:#BA7517"></div>
+        </div>
+        <div class="phase" onclick="showPhase('camb')">
+          <div class="phase-dot" style="background:#993C1D"></div>
+          <div class="phase-label" style="color:#993C1D">Cambodian<br>revolution</div>
+          <div class="phase-years">1975–1979</div>
+          <div class="phase-bar" style="background:#993C1D"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="panel-title">Key dates — click for context</div>
+    <div class="events-row">
+      <div class="ev" onclick="showDetail('1954gen')"><div class="ev-year">1954</div><div class="ev-name">Geneva Accords</div><div class="ev-desc">Vietnam divided at 17th Parallel; elections promised 1956</div><span class="ev-tag tag-dip">Diplomatic</span></div>
+      <div class="ev" onclick="showDetail('1955diem')"><div class="ev-year">1955</div><div class="ev-name">Diem becomes president</div><div class="ev-desc">Rigged referendum; US backs him; 1956 elections refused</div><span class="ev-tag tag-pol">Political</span></div>
+      <div class="ev" onclick="showDetail('1960nlf')"><div class="ev-year">1960</div><div class="ev-name">NLF formed</div><div class="ev-desc">Broad anti-Diem coalition; controls 80% of countryside by 1961</div><span class="ev-tag tag-mil">Military</span></div>
+      <div class="ev" onclick="showDetail('1963diem')"><div class="ev-year">1963</div><div class="ev-name">Diem assassinated</div><div class="ev-desc">US-backed coup; 6 governments in 18 months follow</div><span class="ev-tag tag-pol">Political</span></div>
+      <div class="ev" onclick="showDetail('1964tonkin')"><div class="ev-year">1964</div><div class="ev-name">Gulf of Tonkin</div><div class="ev-desc">Resolution gives LBJ blank cheque; Americanisation begins</div><span class="ev-tag tag-esc">Escalation</span></div>
+      <div class="ev" onclick="showDetail('1965troops')"><div class="ev-year">1965</div><div class="ev-name">US combat troops land</div><div class="ev-desc">3,500 Marines at Da Nang; 180,000 by year end</div><span class="ev-tag tag-mil">Military</span></div>
+    </div>
+    <div class="events-row" style="margin-top:6px">
+      <div class="ev" onclick="showDetail('1968tet')"><div class="ev-year">1968</div><div class="ev-name">Tet Offensive</div><div class="ev-desc">Military defeat for North; political catastrophe for US</div><span class="ev-tag tag-turn">Turning point</span></div>
+      <div class="ev" onclick="showDetail('1969viet')"><div class="ev-year">1969</div><div class="ev-name">Vietnamisation</div><div class="ev-desc">Nixon hands war to ARVN; US troop withdrawals begin</div><span class="ev-tag tag-pol">Policy shift</span></div>
+      <div class="ev" onclick="showDetail('1970camb')"><div class="ev-year">1970</div><div class="ev-name">Cambodia invaded</div><div class="ev-desc">US/ARVN incursion; Operation Menu secret bombing since 1969</div><span class="ev-tag tag-mil">Military</span></div>
+      <div class="ev" onclick="showDetail('1973paris')"><div class="ev-year">1973</div><div class="ev-name">Paris Peace Accords</div><div class="ev-desc">US withdraws; ARVN left without air support</div><span class="ev-tag tag-peace">Peace</span></div>
+      <div class="ev" onclick="showDetail('1975saigon')"><div class="ev-year">1975</div><div class="ev-name">Fall of Saigon</div><div class="ev-desc">NVA final offensive; 30 April — communist victory</div><span class="ev-tag tag-turn">Decisive</span></div>
+      <div class="ev" onclick="showDetail('1979camb')"><div class="ev-year">1979</div><div class="ev-name">Vietnam invades Cambodia</div><div class="ev-desc">Overthrows Khmer Rouge; ~1.7m dead under Pol Pot</div><span class="ev-tag tag-after">Aftermath</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MAP ═══════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-map">
+  <div class="panel-title" style="margin-bottom:12px">Geographic context — the three countries of Indochina</div>
+  <div class="map-grid">
+    <div class="map-card">
+      <h3>Indochina — schematic map</h3>
+      <svg width="100%" viewBox="0 0 240 340" role="img" aria-label="Schematic map of Indochina">
+        <text font-size="10" fill="#9ca3af" x="80" y="18" text-anchor="middle" font-family="sans-serif">China</text>
+        <line x1="0" y1="22" x2="160" y2="22" stroke="#d9d9d9" stroke-width="0.5" stroke-dasharray="3 3"/>
+        <path d="M85 25 Q95 20 110 30 Q125 50 120 90 Q118 120 110 140 Q105 160 100 175 L90 175 Q82 155 80 130 Q75 100 80 70 Q82 45 85 25Z" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+        <text font-size="11" font-weight="600" fill="#166534" x="100" y="100" text-anchor="middle" font-family="sans-serif">Laos</text>
+        <path d="M60 190 Q55 185 50 200 Q45 220 55 240 Q65 260 85 265 Q100 268 110 255 Q120 240 115 220 Q110 200 100 190 L85 185 Q75 185 60 190Z" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+        <text font-size="11" font-weight="600" fill="#92400e" x="83" y="228" text-anchor="middle" font-family="sans-serif">Cambodia</text>
+        <path d="M120 25 Q140 20 155 35 Q165 55 168 90 Q170 120 165 140 Q155 155 145 160 L130 160 Q118 145 115 120 Q112 95 115 65 Q117 42 120 25Z" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.2"/>
+        <text font-size="10" font-weight="600" fill="#4c1d95" x="143" y="90" text-anchor="middle" font-family="sans-serif">North</text>
+        <text font-size="10" font-weight="600" fill="#4c1d95" x="143" y="103" text-anchor="middle" font-family="sans-serif">Vietnam</text>
+        <circle cx="143" cy="68" r="4" fill="#6d28d9"/>
+        <text font-size="9" fill="#4c1d95" x="152" y="72" font-family="sans-serif">Hanoi</text>
+        <line x1="85" y1="162" x2="172" y2="162" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <text font-size="9" fill="#dc2626" x="175" y="165" font-family="sans-serif">17th Parallel</text>
+        <path d="M130 162 Q145 162 160 172 Q172 188 175 215 Q178 245 165 268 Q150 290 135 305 Q125 315 118 308 Q110 298 112 278 Q115 252 118 225 Q122 198 128 178 Q129 170 130 162Z" fill="#fee2e2" stroke="#991b1b" stroke-width="1.2"/>
+        <text font-size="10" font-weight="600" fill="#7f1d1d" x="148" y="228" text-anchor="middle" font-family="sans-serif">South</text>
+        <text font-size="10" font-weight="600" fill="#7f1d1d" x="148" y="241" text-anchor="middle" font-family="sans-serif">Vietnam</text>
+        <circle cx="145" cy="285" r="4" fill="#dc2626"/>
+        <text font-size="9" fill="#991b1b" x="152" y="289" font-family="sans-serif">Saigon</text>
+        <text font-size="8" fill="#dc2626" x="88" y="157" font-family="sans-serif">DMZ</text>
+        <path d="M120 95 Q98 110 90 130 Q82 155 82 180 Q82 200 85 220" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="5 3" stroke-linecap="round"/>
+        <text font-size="9" fill="#166534" x="56" y="160" text-anchor="middle" font-family="sans-serif">Ho Chi</text>
+        <text font-size="9" fill="#166534" x="56" y="171" text-anchor="middle" font-family="sans-serif">Minh Trail</text>
+        <line x1="70" y1="163" x2="82" y2="163" stroke="#16a34a" stroke-width="1" stroke-dasharray="3 2"/>
+        <text font-size="9" fill="#9ca3af" x="205" y="130" text-anchor="middle" font-family="sans-serif">Gulf of</text>
+        <text font-size="9" fill="#9ca3af" x="205" y="141" text-anchor="middle" font-family="sans-serif">Tonkin</text>
+        <text font-size="9" fill="#9ca3af" x="28" y="140" text-anchor="middle" font-family="sans-serif">Thailand</text>
+        <line x1="40" y1="140" x2="57" y2="140" stroke="#d9d9d9" stroke-width="0.5" stroke-dasharray="3 2"/>
+      </svg>
+      <div style="margin-top:8px">
+        <div class="trail-legend"><div style="width:20px;height:0;border-bottom:2.5px dashed #16a34a;border-radius:1px"></div><span>Ho Chi Minh Trail — 12,000km supply network</span></div>
+        <div class="trail-legend" style="margin-top:4px"><div style="width:20px;height:1.5px;background:#dc2626"></div><span>17th Parallel — temporary ceasefire line, 1954</span></div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="map-card clickable" onclick="showDetail('geo-parallel')">
+        <h3>The 17th Parallel</h3>
+        <p style="font-size:12px;color:#3d3d3d;line-height:1.55">The Geneva Accords (1954) divided Vietnam at the 17th Parallel — intended as a <strong>temporary military ceasefire line</strong>, not a permanent border. Nationwide elections in 1956 were to reunify the country. They were never held.</p>
+        <div class="map-note">Why it matters: Refusing elections transformed a political problem into a military one — the foundational cause of the Second Indochina War.</div>
+      </div>
+      <div class="map-card clickable" onclick="showDetail('geo-hcmt')">
+        <h3>The Ho Chi Minh Trail</h3>
+        <p style="font-size:12px;color:#3d3d3d;line-height:1.55">A 12,000km supply network through Laos and Cambodia, maintained by over 100,000 workers. 2.5 million tonnes of US bombs dropped on it — it was never permanently severed.</p>
+        <div class="map-note">Why it matters: The clearest evidence that US isolation strategy failed utterly.</div>
+      </div>
+      <div class="map-card clickable" onclick="showDetail('geo-camb')">
+        <h3>Cambodia &amp; Laos — the wider war</h3>
+        <p style="font-size:12px;color:#3d3d3d;line-height:1.55">Laos was the most-bombed country per capita in history. Cambodia was secretly bombed from 1969 and invaded in 1970 — destabilisation that accelerated the Khmer Rouge's rise.</p>
+        <div class="map-note">Why it matters: Cold War logic exported destruction well beyond Vietnam's borders.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WHO ═══════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-who">
+  <div class="panel-title" style="margin-bottom:4px">Key actors — click for significance and HSC use</div>
+
+  <div class="group-label" style="color:#166534">North Vietnam / NLF</div>
+  <div class="who-grid">
+    <div class="who-card" onclick="showDetail('who-ho')"><div class="who-name">Ho Chi Minh</div><div class="who-role">President, DRV — nationalist, communist, revolutionary</div><div class="who-sig">Fused nationalism with Marxist-Leninism. Led Vietnam's independence movement from 1930. His Declaration of Independence (1945) echoed the US Declaration.</div></div>
+    <div class="who-card" onclick="showDetail('who-giap')"><div class="who-name">General Giap</div><div class="who-role">Minister of Defence — master of protracted war</div><div class="who-sig">Designed the strategy of wearing down US will rather than defeating them militarily. Masterminded Dien Bien Phu and the Tet Offensive.</div></div>
+    <div class="who-card" onclick="showDetail('who-leduan')"><div class="who-name">Le Duan</div><div class="who-role">General Secretary, Lao Dong Party</div><div class="who-sig">Increasingly dominant after 1960; pushed for armed reunification when Ho preferred patience. Drove NVA escalation.</div></div>
+    <div class="who-card" onclick="showDetail('who-leduc')"><div class="who-name">Le Duc Tho</div><div class="who-role">Chief negotiator, Paris Peace Talks</div><div class="who-sig">Refused the Nobel Peace Prize — the only person ever to do so. Understood negotiation as an extension of military strategy.</div></div>
+  </div>
+
+  <div class="group-label" style="color:#991b1b">South Vietnam</div>
+  <div class="who-grid">
+    <div class="who-card" onclick="showDetail('who-diem')"><div class="who-name">Ngo Dinh Diem</div><div class="who-role">President, RVN 1955–1963</div><div class="who-sig">Authoritarian, corrupt, nepotistic. His repressive policies drove peasants toward the NLF. Assassinated November 1963.</div></div>
+    <div class="who-card" onclick="showDetail('who-nhu')"><div class="who-name">Ngo Dinh Nhu</div><div class="who-role">Diem's brother — ran secret police</div><div class="who-sig">Operated a Gestapo-style network. His raids on Buddhist pagodas in 1963 triggered the crisis that led to the coup.</div></div>
+    <div class="who-card" onclick="showDetail('who-thieu')"><div class="who-name">Nguyen Van Thieu</div><div class="who-role">President, RVN 1967–1975</div><div class="who-sig">Led South Vietnam through Tet, Vietnamisation, and collapse. Fled Vietnam before the fall of Saigon.</div></div>
+  </div>
+
+  <div class="group-label" style="color:#1e40af">United States</div>
+  <div class="who-grid">
+    <div class="who-card" onclick="showDetail('who-eisenhower')"><div class="who-name">Eisenhower</div><div class="who-role">President 1953–61 — Domino Theory, Diem</div><div class="who-sig">Articulated the Domino Theory. Funded 80% of French war costs. Backed refusing the 1956 elections — despite privately estimating Ho would win 80%.</div></div>
+    <div class="who-card" onclick="showDetail('who-kennedy')"><div class="who-name">Kennedy</div><div class="who-role">President 1961–63 — escalation, doubt</div><div class="who-sig">Increased advisors to 16,700. Tacitly approved the coup against Diem weeks before his own assassination.</div></div>
+    <div class="who-card" onclick="showDetail('who-lbj')"><div class="who-name">Lyndon B. Johnson</div><div class="who-role">President 1963–69 — Americanisation</div><div class="who-sig">Secured Gulf of Tonkin Resolution; oversaw Americanisation to 540,000 troops. Tet destroyed his presidency.</div></div>
+    <div class="who-card" onclick="showDetail('who-nixon')"><div class="who-name">Richard Nixon</div><div class="who-role">President 1969–74 — Vietnamisation</div><div class="who-sig">Elected on "peace with honor." Introduced Vietnamisation. Signed Paris Peace Accords 1973. Resigned over Watergate.</div></div>
+    <div class="who-card" onclick="showDetail('who-westmoreland')"><div class="who-name">General Westmoreland</div><div class="who-role">Commander, MACV 1964–68</div><div class="who-sig">Architect of the failed attrition strategy. Claimed "progress on every front" weeks before Tet. Requested 206,000 more troops — rejected.</div></div>
+  </div>
+
+  <div class="group-label" style="color:#92400e">Cambodia</div>
+  <div class="who-grid">
+    <div class="who-card" onclick="showDetail('who-polpot')"><div class="who-name">Pol Pot</div><div class="who-role">Leader, Khmer Rouge 1975–1979</div><div class="who-sig">Led "Year Zero" — ~1.7 million deaths (25% of Cambodia's population) in under 4 years. Overthrown by Vietnam in 1979.</div></div>
+    <div class="who-card" onclick="showDetail('who-sihanouk')"><div class="who-name">Prince Sihanouk</div><div class="who-role">Cambodian head of state until 1970</div><div class="who-sig">Tried to maintain neutrality. Overthrown by Lon Nol in a US-backed coup — opening the door to the Khmer Rouge.</div></div>
+  </div>
+</div>
+
+<!-- ═══ WHY ═══════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-why">
+  <div class="panel-title" style="margin-bottom:12px">Causes and conditions — why the conflict happened</div>
+  <div class="causes-chain">
+    <div class="cause" onclick="showDetail('why1')">
+      <div class="cause-num" style="color:#534AB7">1</div>
+      <div class="cause-title">Colonialism</div>
+      <div class="cause-body">French rule from 1862. Repression, forced labour, economic exploitation. Created deep nationalism.</div>
+      <div class="cause-arrow">›</div>
+    </div>
+    <div class="cause" onclick="showDetail('why2')">
+      <div class="cause-num" style="color:#0F6E56">2</div>
+      <div class="cause-title">Nationalism</div>
+      <div class="cause-body">Ho fused nationalism with communism. The Vietminh fought as a national liberation movement.</div>
+      <div class="cause-arrow">›</div>
+    </div>
+    <div class="cause" onclick="showDetail('why3')">
+      <div class="cause-num" style="color:#185FA5">3</div>
+      <div class="cause-title">Cold War</div>
+      <div class="cause-body">US misread nationalism as Soviet/Chinese aggression. Domino Theory drove every escalation decision.</div>
+      <div class="cause-arrow">›</div>
+    </div>
+    <div class="cause" onclick="showDetail('why4')">
+      <div class="cause-num" style="color:#BA7517">4</div>
+      <div class="cause-title">Geneva failure</div>
+      <div class="cause-body">1956 elections never held. Political dispute became military conflict.</div>
+      <div class="cause-arrow">›</div>
+    </div>
+    <div class="cause" onclick="showDetail('why5')">
+      <div class="cause-num" style="color:#A32D2D">5</div>
+      <div class="cause-title">Diem's failure</div>
+      <div class="cause-body">Repression, Agrovilles, Law 10/59 drove Southern peasants toward the NLF.</div>
+      <div class="cause-arrow">›</div>
+    </div>
+    <div class="cause" onclick="showDetail('why6')">
+      <div class="cause-num" style="color:#993C1D">6</div>
+      <div class="cause-title">Escalation logic</div>
+      <div class="cause-body">Each side's escalation triggered the other's. Gulf of Tonkin gave LBJ the mandate.</div>
+    </div>
+  </div>
+
+  <div style="margin-top:14px;padding:14px;background:#f5f4f0;border:0.5px solid #d9d9d9;border-radius:12px">
+    <div style="font-size:12px;font-weight:600;margin-bottom:10px;color:#1a1a1a">The big conceptual tension — nationalism vs communism (2022 HSC)</div>
+    <div class="debate-grid">
+      <div class="debate-box">
+        <div class="debate-title">Nationalism as the engine</div>
+        <div class="debate-body">Vietnam's resistance predated Ho Chi Minh. He adopted communism because it offered the best framework for anti-colonial struggle. Nationalism was present across all factions. The engine of the conflict was always independence from foreign control.</div>
+      </div>
+      <div class="debate-box">
+        <div class="debate-title">Communism as the vehicle</div>
+        <div class="debate-body">Communism gave the movement organisation, ideology, and superpower support (USSR, China). It also gave the US its justification for intervention — the Cold War framed a civil war as a global ideological struggle. Without communism, the US does not intervene at this scale.</div>
+      </div>
+    </div>
+    <div style="margin-top:10px;font-size:11px;color:#6b6b6b;font-style:italic">HSC argument: Nationalism was the engine, communism the vehicle. They were inseparable in practice — argue nationalism was more foundational as it predated and outlasted the ideological contest.</div>
+  </div>
+</div>
+
+<!-- ═══ HOW ═══════════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-how">
+  <div class="panel-title" style="margin-bottom:6px">Strategies and tactics — how each side fought</div>
+  <div style="font-size:11px;color:#6b6b6b;margin-bottom:14px">Strategy = overarching goal &nbsp;·&nbsp; Tactic = specific action to achieve it</div>
+  <div class="strat-grid">
+    <div class="strat-side" style="background:#eff6ff">
+      <h3 style="color:#1e40af">US / ARVN strategies</h3>
+      <div class="strat-item" onclick="showDetail('strat-isolation')">
+        <div class="strat-name">Isolation</div>
+        <div class="strat-desc">Cut off the South; bomb Ho Chi Minh Trail (Operation Rolling Thunder)</div>
+        <div class="strat-result res-fail">✗ Failed — trail never severed</div>
+      </div>
+      <div class="strat-item" onclick="showDetail('strat-attrition')">
+        <div class="strat-name">Attrition</div>
+        <div class="strat-desc">Search and destroy; body count as metric of success</div>
+        <div class="strat-result res-fail">✗ Strategically bankrupt</div>
+      </div>
+      <div class="strat-item" onclick="showDetail('strat-wham')">
+        <div class="strat-name">Pacification (WHAM)</div>
+        <div class="strat-desc">Win Hearts and Minds; Strategic Hamlets program</div>
+        <div class="strat-result res-mixed">~ Mixed; hamlets failed by 1964</div>
+      </div>
+      <div class="strat-item" onclick="showDetail('strat-destab')">
+        <div class="strat-name">Destabilisation</div>
+        <div class="strat-desc">Weaken North through sustained bombing; covert operations</div>
+        <div class="strat-result res-fail">✗ Failed — NVA absorbed losses</div>
+      </div>
+    </div>
+    <div class="strat-side" style="background:#f0fdf4">
+      <h3 style="color:#166534">NLF / NVA strategies</h3>
+      <div class="strat-item" onclick="showDetail('strat-protracted')">
+        <div class="strat-name">Protracted war</div>
+        <div class="strat-desc">Wear down US resources and morale; guerrilla tactics; tunnels; ambush</div>
+        <div class="strat-result res-pass">✓ Decisive — broke US domestic will</div>
+      </div>
+      <div class="strat-item" onclick="showDetail('strat-sacred')">
+        <div class="strat-name">Sacred war</div>
+        <div class="strat-desc">Motivate through ideology; draw on Vietnam's long history of resisting invaders</div>
+        <div class="strat-result res-pass">✓ High morale sustained through losses</div>
+      </div>
+      <div class="strat-item" onclick="showDetail('strat-dautran')">
+        <div class="strat-name">Dau Tranh (dual struggle)</div>
+        <div class="strat-desc">Military AND political simultaneously; NLF shadow govt in villages</div>
+        <div class="strat-result res-pass">✓ Made US military victory impossible</div>
+      </div>
+      <div class="strat-item" onclick="showDetail('strat-trail')">
+        <div class="strat-name">Ho Chi Minh Trail</div>
+        <div class="strat-desc">12,000km supply network through Laos and Cambodia</div>
+        <div class="strat-result res-pass">✓ Never permanently severed</div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:12px;padding:12px 14px;background:#fef2f2;border-radius:10px;border:0.5px solid #fca5a5">
+    <div style="font-size:11px;font-weight:600;margin-bottom:4px;color:#7f1d1d">Why did the US strategy fail?</div>
+    <div style="font-size:11px;color:#3d3d3d;line-height:1.55">The US fought a conventional war against a guerrilla enemy. Attrition assumes a quantifiable breaking point — the NVA had none. Every civilian killed by search-and-destroy became a potential NLF recruit. The strategy generated the enemy it sought to destroy. Body counts were falsified. The war was fundamentally political; the US fought it militarily.</div>
+  </div>
+</div>
+
+<!-- ═══ TURNING POINTS ════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-turning">
+  <div class="panel-title" style="margin-bottom:12px">Key turning points — why each one mattered</div>
+  <div class="tp-list">
+    <div class="tp" onclick="showDetail('tp-dbp')">
+      <div class="tp-year" style="color:#534AB7">1954</div>
+      <div>
+        <div class="tp-title">Dien Bien Phu &amp; the Geneva Accords</div>
+        <div class="tp-desc">France's decisive military defeat ended European colonialism in Indochina. The Geneva Accords created the 17th Parallel — intended as temporary, but the promised 1956 elections were never held, transforming a political settlement into the structural cause of a new war.</div>
+        <div class="tp-why">Turning point: The moment colonialism ends and Cold War intervention begins.</div>
+      </div>
+    </div>
+    <div class="tp" onclick="showDetail('tp-nlf')">
+      <div class="tp-year" style="color:#0F6E56">1960</div>
+      <div>
+        <div class="tp-title">Formation of the NLF</div>
+        <div class="tp-desc">The National Liberation Front united opposition to Diem across the South. Within a year it controlled 80% of the countryside — a broad coalition the US wrongly portrayed as purely a Northern instrument.</div>
+        <div class="tp-why">Turning point: Formalises the internal Southern insurgency that defines the Second Indochina War.</div>
+      </div>
+    </div>
+    <div class="tp" onclick="showDetail('tp-tonkin')">
+      <div class="tp-year" style="color:#A32D2D">1964</div>
+      <div>
+        <div class="tp-title">Gulf of Tonkin Resolution</div>
+        <div class="tp-desc">The second attack (4 August) was contested and likely fabricated. Congress gave LBJ a blank cheque. The Pentagon Papers (1971) revealed the legal basis for Americanisation rested on deliberately ambiguous evidence.</div>
+        <div class="tp-why">Turning point: Opens the door to Americanisation — the US goes from advisor to combatant.</div>
+      </div>
+    </div>
+    <div class="tp" onclick="showDetail('tp-tet')">
+      <div class="tp-year" style="color:#A32D2D">1968</div>
+      <div>
+        <div class="tp-title">Tet Offensive — the decisive paradox</div>
+        <div class="tp-desc">Military disaster for the North (~45,000 casualties, no cities held). Yet the NVA held the US Embassy in Saigon for 6 hours — on live television — days after Westmoreland claimed "progress on every front." LBJ's approval fell from 48% to 36%. He rejected 206,000 more troops and declined re-election.</div>
+        <div class="tp-why">Turning point: Military defeat, political catastrophe. The war's trajectory changed permanently.</div>
+      </div>
+    </div>
+    <div class="tp" onclick="showDetail('tp-paris')">
+      <div class="tp-year" style="color:#BA7517">1973</div>
+      <div>
+        <div class="tp-title">Paris Peace Accords &amp; US withdrawal</div>
+        <div class="tp-desc">Nixon's "peace with honor" — US forces withdrew but NVA remained in the South. Without US air power, the ARVN could not defend the country. Congress cut military aid. Watergate removed any prospect of renewed intervention.</div>
+        <div class="tp-why">Turning point: The US exits; communist victory becomes a matter of when, not if.</div>
+      </div>
+    </div>
+    <div class="tp" onclick="showDetail('tp-saigon')">
+      <div class="tp-year" style="color:#993C1D">1975</div>
+      <div>
+        <div class="tp-title">Fall of Saigon — 30 April 1975</div>
+        <div class="tp-desc">NVA tanks broke through the Presidential Palace gates. US helicopters evacuated personnel from the embassy roof. The Republic of Vietnam ceased to exist — 21 years after Geneva had promised elections to do it peacefully.</div>
+        <div class="tp-why">Turning point: The end of the Second Indochina War and the fulfilment of Ho Chi Minh's 1946 promise.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ OUTCOMES ══════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-outcomes">
+  <div class="panel-title" style="margin-bottom:12px">Outcomes — why the communists won</div>
+  <div class="outcome-grid">
+    <div class="outcome-card oc-green" onclick="showDetail('out-nationalism')"><h4>Nationalism</h4><p>Communists aligned with Vietnam's deepest political force. Ho was seen as a national liberator — moral authority the South could never match.</p></div>
+    <div class="outcome-card oc-green" onclick="showDetail('out-strategy')"><h4>Superior strategy</h4><p>Dau Tranh, Ho Chi Minh Trail, protracted war — active achievements, not just passive beneficiaries of US failure.</p></div>
+    <div class="outcome-card oc-green" onclick="showDetail('out-tet')"><h4>Tet &amp; credibility gap</h4><p>Giap planned Tet knowing it would be a military defeat — but calculated the political impact correctly. US domestic will collapsed.</p></div>
+    <div class="outcome-card oc-red" onclick="showDetail('out-usfail')"><h4>US strategic failure</h4><p>Attrition strategy fundamentally flawed. Could not adapt conventional tactics to guerrilla war. War was political; US fought it militarily.</p></div>
+    <div class="outcome-card oc-red" onclick="showDetail('out-arvn')"><h4>ARVN weakness</h4><p>Poor morale, corruption, political instability. Without US air support after 1973, the ARVN collapsed in months.</p></div>
+    <div class="outcome-card oc-amber" onclick="showDetail('out-antiwar')"><h4>Anti-war movements</h4><p>Tom Wells: movement "played a major role in restricting, de-escalating, and ending the war." Constrained escalation after Tet.</p></div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+    <div class="card">
+      <div style="font-size:11px;font-weight:600;margin-bottom:8px;color:#1a1a1a">Cambodia under Pol Pot 1975–1979</div>
+      <div style="font-size:11px;color:#3d3d3d;line-height:1.55">"Year Zero" — cities evacuated in days, money abolished, religion banned, educated professionals targeted. Approximately 1.7 million dead (25% of population) in under 4 years. Vietnam invaded December 1978 — a communist government overthrew a communist genocide.</div>
+    </div>
+    <div class="card">
+      <div style="font-size:11px;font-weight:600;margin-bottom:8px;color:#1a1a1a">Scale of the conflict</div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-num" style="color:#dc2626">3M+</div><div class="stat-label">Vietnamese killed (mil + civ)</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#dc2626">58,000</div><div class="stat-label">US military deaths</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#d97706">$150B</div><div class="stat-label">US cost</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#dc2626">1.7M</div><div class="stat-label">Cambodians killed</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HISTORIANS ════════════════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-historians">
+  <div class="panel-title" style="margin-bottom:12px">Key historians and primary sources — deploy in essays</div>
+  <div class="hist-grid">
+    <div class="hist-card" onclick="showDetail('hist-mackerras')"><div class="hist-name">Colin Mackerras</div><div class="hist-quote">"A total military disaster" for the North; "a tremendous victory" for the US-ARVN.</div><div class="hist-use">Use for: Tet Offensive — sets up the military/political paradox.</div></div>
+    <div class="hist-card" onclick="showDetail('hist-wells')"><div class="hist-name">Tom Wells</div><div class="hist-quote">Anti-war movement "played a major role in restricting, de-escalating, and ending the war."</div><div class="hist-use">Use for: Anti-war movements; US withdrawal; communist victory.</div></div>
+    <div class="hist-card" onclick="showDetail('hist-giap')"><div class="hist-name">General Giap (primary)</div><div class="hist-quote">The Americans "knew they could not win the war" — and thus sought peace.</div><div class="hist-use">Use for: Tet significance; US withdrawal; communist strategy.</div></div>
+    <div class="hist-card" onclick="showDetail('hist-ho')"><div class="hist-name">Ho Chi Minh (primary)</div><div class="hist-quote">"We shall fight to the end until Vietnam is fully independent and reunified." (Dec 1946)</div><div class="hist-use">Use for: Nationalism; causes of conflict; communist motivation.</div></div>
+    <div class="hist-card" onclick="showDetail('hist-cronkite')"><div class="hist-name">Walter Cronkite (primary)</div><div class="hist-quote">Vietnam is "mired in stalemate" — CBS broadcast, February 1968.</div><div class="hist-use">Use for: Credibility gap; Tet's political impact; media's role.</div></div>
+    <div class="hist-card" onclick="showDetail('hist-westmoreland')"><div class="hist-name">General Westmoreland (primary)</div><div class="hist-quote">"Progress has been made on every front" — November 1967, weeks before Tet.</div><div class="hist-use">Use for: Credibility gap — contrast with Tet's reality.</div></div>
+    <div class="hist-card" onclick="showDetail('hist-pentagon')"><div class="hist-name">Pentagon Papers (1971)</div><div class="hist-quote">Classified study revealing the gap between public justification and intelligence on Gulf of Tonkin.</div><div class="hist-use">Use for: Gulf of Tonkin; US deception; anti-war movement.</div></div>
+    <div class="hist-card" onclick="showDetail('hist-ho-1954')"><div class="hist-name">Ho Chi Minh 1954 (primary)</div><div class="hist-quote">"Victory has wakened the Yankee imperialist... He wants to expel the French to take over Indochina."</div><div class="hist-use">Use for: Ho's prediction of US involvement; anti-imperialism framing.</div></div>
+  </div>
+</div>
+
+<script>
+const details = {
+  '1954gen':{h:'Geneva Accords — 1954',b:'<p>The Geneva Conference (April–July 1954) followed France\'s defeat at Dien Bien Phu. The accords temporarily divided Vietnam at the 17th Parallel — North under the Vietminh (DRV), South under the Bao Dai/Diem government.</p><p>300 days of free movement allowed ~900,000 mostly Catholic Northerners to move South and ~80,000 Vietminh to move North (though many stay-behind cadres remained in the South).</p><p>Nationwide elections were scheduled for 1956 to reunify the country. Eisenhower privately estimated Ho would win 80% — so Diem, backed by the US, refused to hold them. This single decision transformed a political problem into the structural cause of the Second Indochina War.</p>'},
+  '1955diem':{h:'Diem\'s presidency and its failures',b:'<p>Diem won a staged referendum in October 1955 with a suspicious 98.2% of the vote. Backed by US aid ($322 million in 1955 alone), he was called the "miracle man of Asia" by the US press.</p><p>His rule became increasingly authoritarian: nepotism (his brother Nhu ran the secret police), Denunciation Campaigns, Law 10/59 (death penalty for communist association), and the Agroville Program that forcibly relocated peasants from their ancestral land.</p><p>The Buddhist Crisis (1963) — monks self-immolating in protest — shocked international opinion and caused the US to support a military coup. Diem and Nhu were killed on 2 November 1963. South Vietnam then saw 6 governments in 18 months.</p>'},
+  '1960nlf':{h:'Formation of the NLF — December 1960',b:'<p>The National Liberation Front (20 December 1960) was a broad coalition of groups opposed to Diem — nationalists, communists, Buddhists, ethnic minorities. The US and Diem labelled them all "Viet Cong" to portray the movement as purely a Northern instrument.</p><p>In reality, much of the Southern insurgency was organic — driven by Diem\'s repressive policies, not Hanoi\'s direction. The NLF controlled 80% of the countryside by end of 1961 and carried out guerrilla attacks targeting government infrastructure.</p><p>The Ho Chi Minh Trail (Group 559, established 1959) began funnelling supplies South. The NLF built a shadow government providing education, justice, and land reform — making it genuinely popular in rural areas.</p>'},
+  '1963diem':{h:'Diem\'s assassination — 1963',b:'<p>The Buddhist Crisis of 1963 destroyed Diem\'s remaining legitimacy. The US, through Ambassador Henry Cabot Lodge, signalled it would not oppose a military coup.</p><p>On 1 November, army and air force officers staged the coup. Diem and Nhu surrendered the following day and were shot in the back of an armoured personnel carrier — despite initial claims of suicide.</p><p>South Vietnam then descended into political chaos. Between November 1963 and June 1965 there were 6 different governments. The country\'s political instability made it increasingly dependent on direct US military intervention — by 1965, America was calling the shots.</p>'},
+  '1964tonkin':{h:'Gulf of Tonkin — 1964',b:'<p>On 2 August 1964, the USS Maddox (conducting intelligence-gathering patrols) was genuinely attacked by North Vietnamese torpedo boats. On 4 August, a second attack was reported — almost certainly fabricated, based on confused radar readings and nervous sailors.</p><p>LBJ used both incidents to secure the Gulf of Tonkin Resolution from Congress on 7 August — a "blank cheque" to "take all necessary measures to repel any armed attack." Only two senators voted against it.</p><p>The Pentagon Papers (leaked by Daniel Ellsberg in 1971) revealed that the State Department had pre-drafted the resolution months before the incidents, and that intelligence assessments of the second attack were deeply uncertain. The legal basis for full Americanisation rested on deliberately ambiguous evidence.</p>'},
+  '1965troops':{h:'Americanisation — US combat troops 1965',b:'<p>On 8 March 1965, 3,500 US Marines landed at Da Nang — the first US combat troops in Vietnam. By end of 1965 there were 180,000 US personnel; by 1968, 540,000.</p><p>Westmoreland\'s MACV implemented the attrition strategy — search and destroy missions, body count as metric of success. Rolling Thunder (March 1965) began sustained bombing of North Vietnam. Despite 2.5 million tonnes of bombs on the Ho Chi Minh Trail, it was never severed.</p><p>The war was Americanised — but the US fought a conventional war against an unconventional enemy. Every tactical "win" generated new NLF recruits from the civilians affected. The strategy was self-defeating.</p>'},
+  '1968tet':{h:'Tet Offensive — January 1968',b:'<p>On 30 January 1968 — the Vietnamese New Year (Tet) ceasefire — the NLF and NVA launched coordinated attacks on over 100 South Vietnamese cities and 50 hamlets simultaneously. The US Embassy in Saigon was breached and held for 6 hours.</p><p>Militarily, it was a catastrophe for the communists. Mackerras calls it "a total military disaster." The NLF suffered approximately 45,000 casualties. No cities were held. No popular uprising against Thieu\'s government occurred.</p><p>But the political and psychological impact was decisive. Westmoreland had publicly claimed "progress on every front" weeks earlier — Tet proved him wrong on every television set in America. Walter Cronkite declared the war a "stalemate." LBJ\'s approval fell from 48% to 36%. He rejected Westmoreland\'s request for 206,000 more troops and announced he would not seek re-election. Giap had planned Tet knowing military defeat would produce political victory — he was right.</p>'},
+  '1969viet':{h:'Vietnamisation — 1969',b:'<p>Nixon\'s Vietnamisation policy (1969) aimed to transfer combat responsibility to the ARVN while withdrawing US troops — achieving "peace with honor." Troop numbers fell from 540,000 (1968) to 47,000 (1972).</p><p>The policy acknowledged what the anti-war movement had been saying: US domestic opinion would not sustain indefinite escalation. But the ARVN, despite years of training and US equipment, could not hold the country without US air support.</p><p>Vietnamisation was demonstrated as insufficient by Operation Lam Son 719 (1971) — an ARVN invasion of Laos that failed badly. When the US withdrew in 1973, taking its air power with it, the ARVN\'s structural weaknesses were fully exposed.</p>'},
+  '1970camb':{h:'Cambodia — the wider war',b:'<p>Nixon secretly authorised the bombing of Cambodia (Operation Menu) in March 1969 — kept from Congress and the public. Over 500,000 tonnes of bombs were dropped, causing massive civilian casualties.</p><p>In March 1970, a US-backed coup replaced Prince Sihanouk with Lon Nol. Nixon then authorised a US/ARVN invasion of Cambodia to attack NVA sanctuaries (April–July 1970). This expanded the war geographically and prompted the largest anti-war protests in US history — including Kent State (4 May 1970, 4 students killed).</p><p>The bombing and coup destabilised Cambodia, radicalising the rural population and creating the conditions for the Khmer Rouge\'s rise.</p>'},
+  '1973paris':{h:'Paris Peace Accords — January 1973',b:'<p>Negotiations between Le Duc Tho and Henry Kissinger produced the Accords on 27 January 1973. A ceasefire was declared; US forces were to withdraw within 60 days; all POWs were to be released.</p><p>Kissinger and Le Duc Tho were awarded the Nobel Peace Prize — Le Duc Tho refused it, the only person ever to do so, saying peace had not actually been achieved. He was right: the NVA remained in the South, and the ceasefire quickly collapsed.</p><p>Without US air support, the ARVN struggled to hold territory. Congress\'s War Powers Resolution (1973) limited the President\'s ability to re-engage militarily. Watergate destroyed Nixon\'s presidency in 1974, removing any prospect of renewed US intervention.</p>'},
+  '1975saigon':{h:'Fall of Saigon — 30 April 1975',b:'<p>The NVA launched its final offensive in January 1975. By March, provincial capitals were falling rapidly. On 30 April 1975, NVA tanks broke through the gates of the Presidential Palace in Saigon. US helicopters evacuated remaining personnel from the embassy roof.</p><p>President Thieu had fled to Taiwan days earlier. The Republic of Vietnam ceased to exist. Vietnam was formally reunified as the Socialist Republic of Vietnam in 1976.</p><p>The fall of Saigon came 21 years after Geneva\'s promise of nationwide elections — elections that would have peacefully resolved the division. Every decision to delay or refuse those elections had led, inevitably, to this moment.</p>'},
+  '1979camb':{h:'Vietnam invades Cambodia — 1978–79',b:'<p>The Khmer Rouge and Vietnam had historic tensions — border clashes began in 1977; the Khmer Rouge massacred Vietnamese villagers.</p><p>Vietnam invaded Cambodia in December 1978 with 150,000 troops. Phnom Penh fell on 7 January 1979 — the Khmer Rouge fled to the jungle. A Vietnamese-backed government was installed.</p><p>The international response was paradoxical: the US, China, and Western powers condemned Vietnam\'s invasion and supported the Khmer Rouge retaining Cambodia\'s UN seat — despite the genocide. Cold War logic had not ended with the fall of Saigon.</p>'},
+  'geo-parallel':{h:'The 17th Parallel and DMZ',b:'<p>The 1954 Geneva Accords divided Vietnam at the 17th Parallel — not a political border, but a temporary military ceasefire line pending nationwide elections. Article 6 specified that "the military demarcation line is provisional and should not in any way be interpreted as constituting a political or territorial boundary."</p><p>The Demilitarised Zone (DMZ) was a 10km buffer zone on either side of the line. Despite its name, it became one of the most heavily bombed and militarised zones in the war.</p><p>Eisenhower privately estimated Ho Chi Minh would win 80% of any free election. Diem, backed by the US, refused — transforming a temporary military line into the permanent boundary of two competing states, and a political problem into a military one.</p>'},
+  'geo-hcmt':{h:'The Ho Chi Minh Trail',b:'<p>The Ho Chi Minh Trail was a network of jungle paths, roads, and waterways running through eastern Laos and Cambodia, used to move personnel, weapons, ammunition, food, and medical supplies from the North to NLF forces in the South.</p><p>By 1967 it was 12,000km long, maintained by approximately 100,000 workers (many of them women). It included anti-aircraft defences, underground hospitals, and fuel pipelines.</p><p>The US dropped 2.5 million tonnes of bombs on the trail — more than all Allied bombing in WWII. Yet it was never permanently severed. By 1972 it was delivering 1,500–2,000 tonnes per day to Southern forces. The trail is the clearest evidence of the failure of the US isolation strategy.</p>'},
+  'geo-camb':{h:'Cambodia and Laos — the wider war',b:'<p>Both Cambodia and Laos were officially neutral — but the war made genuine neutrality impossible. The Ho Chi Minh Trail ran through both countries, giving the North a supply route outside South Vietnam\'s borders.</p><p>Laos was devastated by the "secret war" — over 580,000 US bombing missions, making it the most-bombed country per capita in history. Cluster munitions still kill Laotian civilians today. The Pathet Lao took power in December 1975.</p><p>Cambodia\'s story was the most tragic. Sihanouk\'s neutrality allowed NVA use of Cambodian territory — Nixon\'s response was secret bombing (Operation Menu, 1969). The 1970 coup against Sihanouk and subsequent US/ARVN invasion destabilised the country and created the conditions for the Khmer Rouge\'s rise. The genocide that followed killed approximately 1.7 million people.</p>'},
+  'who-ho':{h:'Ho Chi Minh — "Uncle Ho"',b:'<p>Born Nguyen Sinh Cung (1890), Ho Chi Minh discovered Lenin\'s writings in Paris in 1920 — it answered his question of how to achieve Vietnamese independence. He adopted Marxist-Leninism not for ideological reasons but because it offered the best organisational framework for anti-colonial struggle.</p><p>He founded the Indochinese Communist Party (1930), the Vietminh (1941), and declared independence in 1945 — quoting the US and French Declarations. He led the DRV as President until his death in 1969, before the war ended.</p><p><strong>HSC use:</strong> Any question on nationalism, causes of conflict, communist leadership, or the nature of Vietnamese motivation.</p>'},
+  'who-giap':{h:'General Vo Nguyen Giap',b:'<p>Vietnam\'s greatest military strategist. A schoolteacher turned revolutionary, Giap had no formal military training but devoured Napoleon\'s campaigns and Mao\'s writings on guerrilla warfare. He commanded the Vietminh at Dien Bien Phu (1954) and was the architect of North Vietnam\'s military strategy throughout the Second Indochina War.</p><p>His "protracted war" strategy was premised on a key insight: the US could not be defeated militarily — but it could be broken politically. Tet was planned knowing it would be a military failure — but calculated to produce a political catastrophe for Washington.</p><p><strong>Key quote:</strong> "The Americans knew they could not win the war" — use for Tet significance, US withdrawal, reasons for communist victory.</p>'},
+  'who-leduan':{h:'Le Duan — the hardliner',b:'<p>Le Duan was the General Secretary of the Lao Dong Party and increasingly the dominant force in Northern decision-making after Ho\'s declining health from the mid-1960s. Where Ho and Giap sometimes counselled patience, Le Duan pushed for armed reunification.</p><p>It was Le Duan who drove the decision to escalate NVA involvement in the South from 1964, and who maintained the push for military resolution even when Soviet and Chinese allies urged negotiation.</p><p><strong>HSC relevance:</strong> Useful for questions about divisions within the North\'s leadership and the decision to escalate.</p>'},
+  'who-leduc':{h:'Le Duc Tho — the negotiator',b:'<p>Le Duc Tho was the North\'s chief negotiator at the Paris Peace Talks, conducting secret negotiations with Henry Kissinger from 1969 to 1973. He understood negotiation as a continuation of military strategy.</p><p>He and Kissinger were jointly awarded the 1973 Nobel Peace Prize. Le Duc Tho became the only person ever to refuse it — stating that peace had not actually been achieved in Vietnam. He was right: the ceasefire collapsed almost immediately.</p>'},
+  'who-diem':{h:'Ngo Dinh Diem — the failure at the heart of the South',b:'<p>Diem was a Catholic in a Buddhist-majority country, a mandarin aristocrat ruling over peasants, a nationalist who relied on foreign power. His failure: every policy he implemented drove his own people toward the communists.</p><p>Law 10/59 made it a capital offence to be associated with communism — thousands executed. The Agroville Program forcibly relocated peasants from ancestral land — creating the conditions for NLF recruitment. His brother Nhu ran a secret police that arrested, tortured, and executed perceived opponents.</p><p><strong>HSC use:</strong> Causes of conflict; conditions in South Vietnam; why the US failed; role of US policy.</p>'},
+  'who-nhu':{h:'Ngo Dinh Nhu — the enforcer',b:'<p>Diem\'s brother and the power behind the throne. He headed the Can Lao — a Gestapo-style organisation that operated networks of informers across South Vietnam. Estimated 150,000 political prisoners held by 1961.</p><p>His August 1963 raids on Buddhist pagodas were the immediate trigger for the US decision to support the coup against Diem. He was killed alongside Diem on 2 November 1963. His wife, Madame Nhu (called "the Dragon Lady"), fled the country and spent the rest of her life in exile.</p>'},
+  'who-thieu':{h:'Nguyen Van Thieu',b:'<p>South Vietnam\'s longest-serving president (1967–1975). Thieu\'s government was characterised by corruption, military inefficiency, and political repression. He initially opposed the Paris Peace Accords, requiring US pressure to sign.</p><p>After US withdrawal (1973), Thieu\'s ARVN was unable to hold the country without American air support. As the NVA final offensive swept through the South in early 1975, Thieu fled to Taiwan on 25 April — five days before Saigon fell.</p>'},
+  'who-eisenhower':{h:'Eisenhower — foundations of US involvement',b:'<p>Eisenhower articulated the Domino Theory publicly in April 1954: "You have a row of dominoes set up... you knock over the first one... what will happen to the last one is the certainty that it will go over very quickly."</p><p>He committed the US to Diem\'s survival — providing $322 million in aid in 1955 alone and 600 military advisors. He supported Diem\'s refusal to hold the 1956 elections, despite privately estimating Ho would win 80% of the vote.</p><p><strong>HSC use:</strong> Origins of US involvement; Domino Theory; containment; why elections were not held.</p>'},
+  'who-kennedy':{h:'Kennedy — escalation and doubt',b:'<p>Kennedy increased US military personnel from 900 to 16,700 in Vietnam. He called it "the cornerstone of the Free World" and "a proving ground for democracy."</p><p>Yet Kennedy also expressed private doubts. His intentions for Vietnam had he survived his assassination remain one of history\'s great counterfactuals. Kennedy tacitly approved the coup against Diem in October 1963 — signalling US impatience with the South\'s political failures. Three weeks later he was assassinated.</p>'},
+  'who-lbj':{h:'Lyndon B. Johnson — the tragedy of escalation',b:'<p>Johnson secured the Gulf of Tonkin Resolution in August 1964 and oversaw Americanisation from 3,500 Marines in March 1965 to 540,000 troops by 1968. He genuinely believed in the Domino Theory.</p><p>His tragedy: the Great Society — Medicare, Medicaid, the Civil Rights Act, the Voting Rights Act — was overshadowed and ultimately undermined by Vietnam. After Tet, his approval fell to 36%. He rejected 206,000 more troops and announced on 31 March 1968 that he would not seek re-election.</p><p><strong>Key quote relevance:</strong> "If I\'ve lost Cronkite, I\'ve lost Middle America" — use for credibility gap, Tet\'s political impact.</p>'},
+  'who-nixon':{h:'Nixon — "Peace with Honor"',b:'<p>Nixon won the 1968 election partly on the promise of ending the war. His strategy: Vietnamisation, secret negotiations, and "Madman Theory." He secretly bombed Cambodia (1969–70), authorised the invasion of Cambodia (1970), and ordered the Christmas Bombing of Hanoi (1972).</p><p>The Paris Peace Accords (January 1973) ended direct US military involvement. Watergate destroyed his presidency in 1974 — removing any prospect of renewed US military support for the South. Nixon resigned August 1974; Saigon fell April 1975.</p>'},
+  'who-westmoreland':{h:'General Westmoreland — architect of failure',b:'<p>Westmoreland commanded US MACV from 1964 to 1968. His attrition strategy — search and destroy missions, body count as the primary metric — rested on a fatally flawed assumption: that the enemy had a quantifiable breaking point.</p><p>In practice: the NVA and NLF absorbed losses of over one million dead without losing political cohesion. Body counts were systematically falsified. Search-and-destroy operations killed civilians who then became NLF recruits. The strategy mechanically generated the enemy it sought to destroy.</p><p>In November 1967 he told the public "progress has been made on every front." Six weeks later Tet happened. He requested 206,000 more troops — Johnson rejected the request.</p>'},
+  'who-polpot':{h:'Pol Pot — "Year Zero"',b:'<p>Saloth Sar (1925–1998), known as "Brother Number One," led the Khmer Rouge to power in April 1975 and implemented one of the 20th century\'s most extreme social experiments. "Year Zero" meant Cambodia\'s history would restart from scratch.</p><p>Within days of taking Phnom Penh, the Khmer Rouge evacuated the entire city population — 2.5 million people — into the countryside. Money was abolished, schools and hospitals closed, religion banned. Approximately 1.7 million people died in under four years — approximately 25% of Cambodia\'s population. Pol Pot died under house arrest in 1998, never facing trial.</p>'},
+  'who-sihanouk':{h:'Prince Sihanouk — neutrality destroyed',b:'<p>Norodom Sihanouk led Cambodia from independence (1953) and tried to maintain strict neutrality during the Vietnam War. He permitted NVA use of Cambodian territory and the port of Sihanoukville for supplies.</p><p>In March 1970, while Sihanouk was abroad, General Lon Nol staged a US-backed coup. Nixon then authorised the US/ARVN invasion of Cambodia (April–July 1970). Sihanouk, in exile in Beijing, aligned himself with the Khmer Rouge — providing them with a degree of nationalist legitimacy they would otherwise have lacked.</p>'},
+  'why1':{h:'Colonialism — the foundational cause',b:'<p>French imperialism in Indochina began in the 17th century and formally established colonial rule by the 1880s. French administration brought forced labour, economic exploitation, heavy taxation, and the systematic suppression of Vietnamese culture and self-government.</p><p>The result was a deep and persistent nationalism that predated and outlasted any particular political ideology. When Ho Chi Minh came to power, he inherited a population whose primary political experience was of foreign control. This is why the communists could always claim the moral high ground of national liberation — because it was genuinely true.</p>'},
+  'why2':{h:'Nationalism — the engine of resistance',b:'<p>Vietnamese nationalism was the most powerful political force in the conflict — and it predated communism by centuries. Vietnam had a long history of resisting Chinese domination, and this history was central to Vietnamese cultural identity.</p><p>Ho Chi Minh\'s genius was to fuse this nationalism with Marxist-Leninism — providing both the moral force of national liberation and the organisational framework of communist party discipline. The Vietminh\'s 1945 Declaration of Independence deliberately echoed the American Declaration.</p><p>The communists always framed the war as a national liberation struggle — against France, then the US. This framing gave them moral authority that Diem\'s US-backed government could never match.</p>'},
+  'why3':{h:'The Cold War — the context that made everything worse',b:'<p>The Cold War transformed what might have been a straightforward decolonisation conflict into a superpower proxy war. From the US perspective, Vietnam was a domino — if it fell to communism, all of Southeast Asia would follow. This "Domino Theory" drove every US escalation decision from Truman to Nixon.</p><p>The US fundamentally misread Vietnamese nationalism as Soviet/Chinese communist aggression. Ho Chi Minh was viewed as a puppet of Moscow and Beijing — not as a nationalist leader whose primary goal was Vietnamese independence. This analytical failure made effective US policy impossible.</p>'},
+  'why4':{h:'The failure of Geneva — the structural cause',b:'<p>The 1954 Geneva Accords were intended as a temporary political settlement — a ceasefire pending nationwide elections to reunify Vietnam. The elections were to be held in July 1956 under international supervision.</p><p>They were never held. Diem, backed by the US, refused — knowing he would lose. Eisenhower privately estimated Ho would win 80% of a free vote.</p><p>The "stay-behind" Vietminh cadres who remained in the South — waiting for the promised elections — became the nucleus of the NLF. Diem\'s repression of these cadres under Law 10/59 further radicalised them. The structural cause of the Second Indochina War was the failure to implement the Geneva settlement.</p>'},
+  'why5':{h:'Diem\'s failures — the internal cause',b:'<p>The instability of South Vietnam was not just a product of Northern aggression — it was substantially self-generated by Diem\'s failures. His government was authoritarian, corrupt, and politically incompetent in ways that drove his own population toward the communists.</p><p>The Agroville Program (1959) forcibly relocated rural peasants into government-controlled sites — disrupting ancestral land ties, reducing agricultural output, and generating enormous bitterness. Law 10/59 made it a capital offence to be associated with communism — thousands were executed, many of them nationalists with no communist affiliation. Each act of repression created new NLF recruits.</p>'},
+  'why6':{h:'The escalation logic — each side trapped the other',b:'<p>By 1964 both sides were locked in an escalation logic that neither could easily escape. For the US: prestige and credibility required not "losing" Vietnam; each failure of Diem\'s government required more US support; each NVA escalation required a US response.</p><p>For North Vietnam: the failure to hold 1956 elections meant armed reunification was the only path; the NLF\'s success in the South encouraged further investment; Soviet and Chinese support made escalation sustainable.</p><p>The Gulf of Tonkin Resolution (August 1964) gave LBJ the legal mandate he sought. But the resolution itself — based on a genuinely contested incident — illustrates how the escalation logic had already decided the outcome.</p>'},
+  'strat-isolation':{h:'US strategy: Isolation',b:'<p>The isolation strategy aimed to cut off South Vietnam from Northern supply and reinforcement. Its primary instrument was Operation Rolling Thunder — the sustained bombing campaign against North Vietnam (March 1965 – November 1968) and the Ho Chi Minh Trail.</p><p>The US dropped 2.5 million tonnes of bombs on the trail over the course of the war — more explosive power than was used in all of World War II combined. Despite this extraordinary effort, the trail was never permanently severed.</p><p>Why it failed: the trail ran through dense jungle terrain that was impossible to bomb into complete interdiction. North Vietnam\'s civilian population maintained and repaired the trail constantly. The strategy fundamentally underestimated Vietnamese resilience and overestimated the effectiveness of air power against a dispersed supply network.</p>'},
+  'strat-attrition':{h:'US strategy: Attrition — the fundamental failure',b:'<p>Westmoreland\'s attrition strategy aimed to kill NVA and NLF forces faster than they could be replaced — at a "crossover point," the enemy would be exhausted and forced to negotiate. The body count became the primary metric of success.</p><p>The strategy rested on a fatally flawed assumption: that the enemy had a quantifiable breaking point. The NVA and NLF absorbed over one million dead without losing political cohesion, operational capacity, or ideological commitment. The "crossover point" never came.</p><p>Body counts were systematically falsified. Search-and-destroy operations relied on firepower in populated areas, routinely killing civilians who then became NLF recruits. The strategy mechanically generated the enemy it sought to destroy. My Lai (1968) — 347–504 unarmed civilians killed — was a symptom of this structural failure, not an aberration.</p>'},
+  'strat-wham':{h:'US strategy: Pacification (WHAM)',b:'<p>WHAM — "Win Hearts and Minds" — recognised that the war was fundamentally political and that civilian support was essential. Programs included infrastructure development (roads, schools, hospitals), land reform, and the Strategic Hamlet Program.</p><p>The Strategic Hamlet Program (1961–64) aimed to isolate the NLF from the rural population by relocating peasants into fortified villages. It failed for the same reasons as Diem\'s Agroville Program — forced relocation from ancestral land generated bitterness and NLF sympathy.</p><p>WHAM was always contradicted by the simultaneous search-and-destroy strategy: you cannot win hearts and minds while burning villages and killing civilians. The two strategies were fundamentally incompatible.</p>'},
+  'strat-destab':{h:'US strategy: Destabilisation',b:'<p>The destabilisation strategy aimed to weaken North Vietnam\'s capacity and will through sustained bombing (Rolling Thunder targeted industry, transport, and power infrastructure) and covert operations (Operation Phoenix — targeting NLF infrastructure in the South).</p><p>Rolling Thunder failed to break Northern morale or significantly damage the war economy — the North dispersed industry, maintained supply, and absorbed losses. As with the trail bombing, it demonstrated the limits of air power against a determined enemy with dispersed infrastructure and massive civilian participation in the war effort.</p>'},
+  'strat-protracted':{h:'NLF/NVA strategy: Protracted war',b:'<p>The protracted war strategy was Giap\'s central contribution. Its premise: the US could not be defeated militarily — its firepower was too great. But it could be broken politically. The US public\'s tolerance for casualties and cost was finite. Time was on North Vietnam\'s side.</p><p>This insight shaped every decision: absorb tactical defeats to preserve strategic position; never risk the total destruction of forces in a decisive engagement; keep the war expensive enough in blood and treasure that American domestic opinion turns. The Tet Offensive was the most dramatic application of this logic.</p>'},
+  'strat-sacred':{h:'NLF/NVA strategy: Sacred war',b:'<p>The "sacred war" concept drew on Vietnam\'s long history of resisting foreign invaders — Chinese, French, and Japanese. The war was framed as the latest chapter in a millennia-old struggle for independence, giving it a moral and emotional weight that transcended communist ideology.</p><p>This framing served two purposes: it motivated fighters in the North and it positioned the NLF as the authentic voice of Vietnamese nationalism in the South. US air campaigns that killed civilians in the North strengthened rather than broke the population\'s resolve — creating a rally-around-the-flag effect that US strategic planners consistently failed to anticipate.</p>'},
+  'strat-dautran':{h:'NLF/NVA strategy: Dau Tranh',b:'<p>Dau Tranh ("struggle" in Vietnamese) was the dual-track strategy of fighting simultaneously on military AND political fronts. It recognised that the war could only be won by changing both the military situation and the political allegiances of the population.</p><p>Militarily, Dau Tranh involved the guerrilla tactics that made the US attrition strategy fail. Politically, it involved building NLF shadow governments in villages — providing education, land reform, justice, and community organisation. By 1961, the NLF administered 80% of the South Vietnamese countryside.</p><p>This is what made US military victory alone impossible — even if the US destroyed every NVA and NLF soldier in the field, the political infrastructure would regenerate. The war was fundamentally political; the US fought it militarily.</p>'},
+  'strat-trail':{h:'The Ho Chi Minh Trail — a logistical achievement',b:'<p>The Ho Chi Minh Trail was a vast network of roads, jungle tracks, and waterways running through eastern Laos and Cambodia. It stretched approximately 12,000km and was maintained by over 100,000 workers — most of them young women from the Northern countryside.</p><p>As US bombing intensified, the trail adapted: routes dispersed, underground facilities built (hospitals, fuel depots, workshops), anti-aircraft batteries positioned along key sections. By 1972 the network was delivering 1,500–2,000 tonnes of supplies per day to NLF forces in the South.</p><p>Despite 2.5 million tonnes of bombs, the trail was never permanently severed. It is the clearest evidence that attrition and isolation were the wrong strategies for this war.</p>'},
+  'tp-dbp':{h:'Dien Bien Phu and the Geneva Accords — 1954',b:'<p>The Battle of Dien Bien Phu (March–May 1954) was the decisive engagement of the First Indochina War. French General Navarre concentrated forces in a remote valley planning to lure the Vietminh into a conventional battle. It was a catastrophic miscalculation.</p><p>Giap used 50,000 troops and an extraordinary logistics operation — dragging artillery through jungle mountains — to surround and besiege the French garrison. After 55 days, 7,000 French troops were killed and 11,000 taken prisoner. France\'s worst military defeat since 1940.</p><p>The Geneva Conference opened the day after the French surrender. The accords that emerged were a compromise nobody was satisfied with. The elections promised for 1956 were never held — transforming a political question into a military one.</p>'},
+  'tp-nlf':{h:'Formation of the NLF — 1960',b:'<p>The National Liberation Front (20 December 1960) was a broad coalition of groups opposed to Diem — communists, nationalists, Buddhists, farmers, ethnic minorities. The US and Diem consistently misrepresented it as a purely Northern-directed communist movement.</p><p>In reality, much of the Southern insurgency was organic — driven by Diem\'s repressive policies, not Hanoi\'s direction. Armed resistance became the only option for the stay-behind Vietminh cadres who had waited since 1954 for elections that never came.</p><p>The NLF\'s rapid growth — controlling 80% of the countryside by end of 1961 — reflects how thoroughly Diem had alienated the rural population.</p>'},
+  'tp-tonkin':{h:'Gulf of Tonkin — the lie at the heart of escalation',b:'<p>On 2 August 1964, North Vietnamese torpedo boats attacked the USS Maddox in the Gulf of Tonkin — a real incident, though the Maddox was conducting intelligence-gathering patrols that were themselves provocative. On 4 August, a second attack was reported — almost certainly fabricated.</p><p>LBJ used both incidents to secure the Gulf of Tonkin Resolution from Congress on 7 August 1964. Only Senators Gruening and Morse voted against it. The Resolution gave the president authority to "take all necessary measures to repel any armed attacks against the forces of the United States."</p><p>The Pentagon Papers, leaked by Daniel Ellsberg in 1971, revealed the State Department had pre-drafted the resolution months before the incidents. The legal basis for the entire US military commitment rested on a fabricated incident.</p>'},
+  'tp-tet':{h:'Tet Offensive 1968 — the decisive paradox',b:'<p>The Tet Offensive (30 January 1968) was planned by Giap knowing it would likely be a military failure. The goal was not to win conventionally — it was to destroy the credibility of the US government\'s public position on the war.</p><p>Military outcome: NLF suffered approximately 45,000 casualties. No major city held permanently. No popular uprising against Thieu\'s government. Westmoreland declared tactical victory. Mackerras calls it "a total military disaster" for the North.</p><p>Political outcome: Westmoreland had told the public in November 1967 that there was "light at the end of the tunnel." Tet proved this was false — on live television, in American living rooms. Walter Cronkite declared the war "a stalemate." LBJ\'s approval fell from 48% to 36%. He rejected 206,000 more troops and declined re-election. Giap had won the only battle that mattered.</p>'},
+  'tp-paris':{h:'Paris Peace Accords 1973 — the exit that wasn\'t peace',b:'<p>The Paris Peace Accords were signed on 27 January 1973 after years of negotiations between Henry Kissinger and Le Duc Tho. The accords provided for a ceasefire; US withdrawal within 60 days; the return of all POWs.</p><p>What they did not provide for: the removal of NVA forces from the South (approximately 150,000 NVA troops remained in place). Without US air power, the ARVN could not hold against NVA pressure.</p><p>Le Duc Tho refused the Nobel Peace Prize — the only person ever to do so, saying peace had not been achieved. He was right. Congress passed the War Powers Resolution (November 1973). Watergate consumed Nixon\'s presidency. By early 1975 the NVA had begun its final offensive.</p>'},
+  'tp-saigon':{h:'Fall of Saigon — 30 April 1975',b:'<p>The NVA\'s final offensive began in January 1975. By March, Da Nang fell in chaos. On 30 April, NVA tanks broke through the gates of the Presidential Palace in Saigon. US helicopters evacuated remaining personnel from the embassy roof in chaotic final hours.</p><p>President Thieu had fled to Taiwan days earlier. The Republic of Vietnam ceased to exist. Vietnam was formally reunified in 1976.</p><p>The fall of Saigon came 21 years after Geneva\'s promise of nationwide elections — elections that would have peacefully resolved the division. Every decision to delay or refuse those elections had led, inevitably, to this moment.</p>'},
+  'out-nationalism':{h:'Why communists won: Nationalism',b:'<p>The single most important factor in communist victory was the alignment of the communist movement with Vietnamese nationalism — the deepest and most durable political force in the country.</p><p>Ho Chi Minh understood this from the beginning. The Vietminh\'s 1945 Declaration of Independence explicitly claimed the right of national self-determination. The war was framed not as a communist revolution but as a war of national liberation against foreign colonialism — first French, then American.</p><p>This framing gave the communists a moral authority that Diem\'s US-backed government could never match. The South Vietnamese government was seen — accurately — as dependent on foreign power for its survival. The NLF, by contrast, could claim to represent genuine Vietnamese independence.</p>'},
+  'out-strategy':{h:'Why communists won: Superior strategy',b:'<p>The communist military and political strategy was fundamentally superior to the US approach for the specific type of war being fought. Giap understood from the beginning that the US could not be beaten conventionally, and designed his strategy accordingly.</p><p>Dau Tranh meant every military action had a political dimension — and vice versa. The Ho Chi Minh Trail sustained the war despite the most intensive bombing in history. The protracted war strategy outlasted American domestic political will. The NLF\'s shadow government in the South made conventional US military victory impossible even if it had been achieved on the battlefield.</p>'},
+  'out-tet':{h:'Why communists won: Tet and the credibility gap',b:'<p>The Tet Offensive was the decisive political and psychological turning point — the moment when the US government\'s ability to sustain domestic support for the war was fatally undermined.</p><p>The credibility gap — the growing distance between what the US government claimed and what the public could see — predated Tet. But Tet made it terminal. Once a majority of Americans believed their government was lying to them about the war, no president could sustain the political will to continue.</p>'},
+  'out-usfail':{h:'Why communists won: US strategic failure',b:'<p>The US military\'s fundamental failure was the inability to adapt conventional military thinking to a guerrilla war fought on political as much as military terrain.</p><p>The attrition strategy was internally contradictory: every search-and-destroy operation that killed civilians potentially created more NLF recruits. The body count metric generated systematic falsification. Rolling Thunder failed to break Northern morale. The Ho Chi Minh Trail was never severed.</p><p>Perhaps most importantly: the US never understood that the war was fundamentally political. Military victory was, at best, a precondition for political stabilisation — not a substitute for it.</p>'},
+  'out-arvn':{h:'Why communists won: ARVN and South Vietnam\'s weakness',b:'<p>South Vietnam\'s military (ARVN) suffered from structural weaknesses that US training and equipment could not fix: poor morale, endemic corruption, politically appointed commanders, and a government that lacked popular legitimacy.</p><p>Operation Lam Son 719 (1971) — the ARVN\'s invasion of Laos supported by US air power — demonstrated that even with massive US backing, the ARVN could not conduct complex offensive operations. After US withdrawal (1973), the ARVN had the equipment but not the will. The South Vietnamese state had never developed the political legitimacy to inspire the kind of sacrifice the North demanded — and received — from its population.</p>'},
+  'out-antiwar':{h:'Why communists won: Anti-war movements',b:'<p>Tom Wells (The War Within, 1994) argues the anti-war movement "played a major role in restricting, de-escalating, and ending the war" by constraining presidential options and making continued escalation politically unsustainable.</p><p>The anti-war movement did not cause the US to lose the war. It constrained escalation after Tet, contributed to LBJ\'s decision not to seek re-election, and made Vietnamisation politically necessary. But the primary causes of US failure were strategic and political — the anti-war movement amplified these failures, it did not create them.</p><p>The Australian movement — the 1970 Moratorium marches (200,000 in May alone) — directly contributed to the 1972 election of Gough Whitlam\'s Labor government, which immediately withdrew Australian troops.</p>'},
+  'hist-mackerras':{h:'Mackerras on the Tet Offensive',b:'<p>Colin Mackerras is an Australian historian. His assessment of Tet — that it was "a total military disaster" for the North and "a tremendous victory" for the US-ARVN — is the most important single quote for the Tet question.</p><p>Its value for HSC essays is that it sets up the paradox: if Tet was a military disaster, why was it a strategic turning point? The answer lies in the political and psychological dimension — the collapse of the credibility gap. This is the core analytical move that distinguishes Band 6 responses from lower bands on Tet questions.</p><p><strong>How to use:</strong> Open with Mackerras\'s concession that Tet was a military disaster. Then argue — using specific evidence (LBJ\'s approval ratings, 206,000 troop request rejected, LBJ\'s withdrawal from election) — that the political consequences were decisive.</p>'},
+  'hist-wells':{h:'Tom Wells on the anti-war movement',b:'<p>Tom Wells (The War Within: America\'s Battle over Vietnam, 1994) is the most frequently cited scholarly source on the anti-war movement\'s effectiveness. His argument: the movement "played a major role in restricting, de-escalating, and ending the war."</p><p><strong>How to use:</strong> Use for any question about anti-war movements, US withdrawal, or factors contributing to communist victory. But use carefully — his claim is that the movement "restricted and de-escalated" the war, not that it caused defeat. Pair with evidence about specific policy consequences.</p>'},
+  'hist-giap':{h:'General Giap as primary source',b:'<p>Giap\'s statement that the Americans "knew they could not win the war" after Tet and thus sought peace is powerful primary source evidence for questions about communist strategy and US withdrawal.</p><p>His value as a source: he was the architect of North Vietnamese military strategy from Dien Bien Phu through to the final offensive. His assessments of why the North won are authoritative insider perspectives.</p><p><strong>How to use:</strong> Use for Tet\'s significance (he planned it knowing military defeat would produce political gain), US withdrawal, and communist victory. Demonstrates the deliberate, active nature of communist strategy.</p>'},
+  'hist-ho':{h:'Ho Chi Minh as primary source',b:'<p>Ho Chi Minh\'s declaration (December 1946): "We shall fight to the end until Vietnam is fully independent and reunified" — appeared directly in the 2021 HSC question. It encapsulates the nationalist motivation that drove the conflict from beginning to end.</p><p>His 1954 quote — warning that the "Yankee imperialist" would try to replace France — demonstrates his sophisticated understanding of US intentions and his framing of the conflict as anti-imperial, not just anti-colonial.</p><p><strong>How to use:</strong> Use the 1946 declaration for questions about nationalist goals. Use the 1954 quote for Ho\'s response to Geneva and US policy.</p>'},
+  'hist-cronkite':{h:'Walter Cronkite and the credibility gap',b:'<p>Walter Cronkite was the anchor of CBS Evening News and one of the most trusted journalists in America. His February 1968 editorial broadcast — declaring Vietnam "a stalemate" and calling for negotiations — was a pivotal moment in the credibility gap becoming terminal.</p><p>Johnson\'s reported response — "If I\'ve lost Cronkite, I\'ve lost Middle America" — captures why Cronkite matters. Once mainstream media turned against the war, domestic political support collapsed.</p><p><strong>How to use:</strong> Evidence for the role of media in Vietnam and the mechanism by which Tet produced its political consequences. Use him to show how the credibility gap worked — the gap between government claims and media reality.</p>'},
+  'hist-westmoreland':{h:'Westmoreland\'s November 1967 claims',b:'<p>General Westmoreland\'s November 1967 press conference — where he claimed "progress has been made on every front" and saw "light at the end of the tunnel" — is the essential counterpoint to Tet.</p><p>The contrast between Westmoreland\'s November claims and the January 1968 reality is the clearest illustration of the credibility gap. It demonstrates that the political impact of Tet was not simply about the offensive itself — it was about the gap between official narrative and visible reality.</p><p><strong>How to use:</strong> Always pair with the Tet reality. This contrast is the foundation of the credibility gap argument.</p>'},
+  'hist-pentagon':{h:'The Pentagon Papers — the institutional confession',b:'<p>The Pentagon Papers were a classified 7,000-page study of US decision-making in Vietnam commissioned by Secretary of Defense Robert McNamara in 1967. Daniel Ellsberg leaked them to The New York Times in 1971.</p><p>Their significance: they revealed that successive US administrations had deliberately misled Congress and the public about the nature of US involvement, the prospects for success, and the evidence for key incidents (including Gulf of Tonkin).</p><p><strong>How to use:</strong> Use for Gulf of Tonkin (the Papers showed the second attack was fabricated), the credibility gap (demonstrates systematic government deception), anti-war movements (provided concrete evidence that protesters were right about government dishonesty).</p>'},
+  'hist-ho-1954':{h:'Ho Chi Minh\'s 1954 warning',b:'<p>Ho Chi Minh\'s "Report at the Sixth Central Committee Plenum" (15 July 1954) warned that the US would try to replace France as the occupying power in Indochina: "Victory has wakened the Yankee imperialist... He wants to... expel the French to take over Indochina, enslave Indochinese people."</p><p>Its value: it demonstrates Ho\'s sophisticated analysis of US intentions immediately after the Geneva settlement. He correctly predicted that the US would use the Cold War framework to justify intervention.</p><p><strong>How to use:</strong> Use for the origins of the Second Indochina War, Ho\'s nationalist vs communist framing, and the continuity of Vietnamese resistance from French to American colonialism.</p>'},
+};
+
+const phaseDetails = {
+  french:{h:'French occupation — the foundational phase',b:'<ul><li>1862: France begins colonial control of southern Vietnam</li><li>1887: French Indochina Union established (Vietnam, Cambodia, Laos)</li><li>Administration based on repression, forced labour, economic exploitation</li><li>Growth of Vietnamese nationalism as a direct response</li><li>1930: Ho Chi Minh founds the Indochinese Communist Party</li><li>1941: Vietminh formed to resist both French and Japanese occupation</li><li>1945: Japan surrenders; Ho declares independence; France returns</li><li>1946–54: First Indochina War — guerrilla tactics defeat the French</li><li>1954: Dien Bien Phu — France\'s decisive defeat</li></ul>'},
+  found:{h:'Foundations of a new war 1954–1964',b:'<ul><li>1954: Geneva Accords — 17th Parallel, elections promised 1956</li><li>1955: Diem becomes president; elections refused</li><li>1955–60: North rebuilds; South becomes increasingly repressive</li><li>1959: Group 559 — Ho Chi Minh Trail begins</li><li>December 1960: NLF formed — controls 80% of countryside by 1961</li><li>1963: Buddhist crisis; Diem assassinated; 6 governments in 18 months</li><li>Early 1964: South Vietnam in chaos; US increases advisors</li></ul>'},
+  war:{h:'The escalated war 1965–1972',b:'<ul><li>August 1964: Gulf of Tonkin Resolution — blank cheque to LBJ</li><li>March 1965: 3,500 Marines land at Da Nang — Americanisation begins</li><li>1965: Rolling Thunder bombing; search-and-destroy missions</li><li>1968 (Jan): Tet Offensive — military defeat, political catastrophe for US</li><li>1968 (Mar): LBJ rejects 206,000 troops; declines re-election</li><li>1969: Nixon inaugurated; Vietnamisation begins; troop withdrawals</li><li>1969: Operation Menu — secret bombing of Cambodia</li><li>1970: US/ARVN invasion of Cambodia; Kent State (4 students killed)</li><li>1971: Operation Lam Son 719 fails; ARVN weakness exposed</li><li>1972: Nixon\'s Christmas Bombing; Paris negotiations intensify</li></ul>'},
+  withdraw:{h:'US withdrawal and the end 1973–1975',b:'<ul><li>January 1973: Paris Peace Accords signed</li><li>March 1973: Last US combat forces withdrawn</li><li>NVA remains in South — ceasefire collapses immediately</li><li>November 1973: War Powers Resolution limits presidential power</li><li>August 1974: Nixon resigns — Watergate; no prospect of re-engagement</li><li>January 1975: NVA final offensive begins</li><li>March 1975: Da Nang falls; ARVN collapse accelerates</li><li>25 April 1975: Thieu flees Vietnam</li><li>30 April 1975: Fall of Saigon — communist victory complete</li></ul>'},
+  camb:{h:'Cambodian revolution 1975–1979',b:'<ul><li>17 April 1975: Khmer Rouge takes Phnom Penh</li><li>"Year Zero" — cities evacuated, money abolished, religion banned</li><li>Approximately 1.7 million dead (25% of population) in under 4 years</li><li>Targeting of educated professionals, ethnic minorities, political opponents</li><li>S-21 (Tuol Sleng) — 17,000+ prisoners; fewer than 12 survived</li><li>Khmer Rouge attacks on Vietnam — border clashes from 1977</li><li>December 1978: Vietnam invades Cambodia</li><li>January 1979: Phnom Penh falls; Khmer Rouge regime overthrown</li><li>Pol Pot dies 1998 under house arrest — never tried for genocide</li></ul>'},
+};
+
+function showTab(id, el) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+  closeDetail();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showDetail(key) {
+  const d = details[key];
+  if (!d) return;
+  document.getElementById('detail-content').innerHTML = '<h3>' + d.h + '</h3>' + d.b;
+  document.getElementById('detail').classList.add('open');
+  document.getElementById('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function showPhase(key) {
+  const d = phaseDetails[key];
+  if (!d) return;
+  document.getElementById('detail-content').innerHTML = '<h3>' + d.h + '</h3><ul style="padding-left:18px">' + d.b + '</ul>';
+  document.getElementById('detail').classList.add('open');
+  document.getElementById('detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function closeDetail() {
+  document.getElementById('detail').classList.remove('open');
+}
+</script>
+</body>
+</html>
